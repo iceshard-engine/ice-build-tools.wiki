@@ -1,22 +1,42 @@
 # What is needed
 
-To start using IBT we need to get access the commands it provides. This can be achieved in multiple ways:
-1. Semi-Automatic installation
-  * Creating a script that checks for the conan package
-  * _(if missing)_ Installs the IBP
-  * _(if missing)_ Generates the scripts to access the exported paths values
-  * Accesses the generated batch scripts to access the IBT command line
-2. Manual installation
-  * Install the desired conan package.
-  * Generate the batch scripts in your project.
-  * Use the generated scripts to access the IBT commandline.
+The IBT conan package can be easily installed in any project. The recipe makes used of the deploy functionality of Conan which will copy all required files into your workspace.
 
-With the first approach you will end up with a not-so-nice batch and/or shell script in your repository. However, updating IBT works quite well using this approach, as you only need to delete the generated files and the script will setup everything from scratch every time.
+This is achieved using the `conan install` command with an explicit package reference. In the default case the reference would be `ice-build-tools/<version>@iceshard/stable`. Additional arguments can be provided, like `-if` which tells the command where to install the given package.
 
-With the manual approach you don't need anything (todo-check) to be submitted to your repository. However, you need to run the setup whenever your generated scripts are deleted.
+## Installation and overview
 
-## Semi-Automatic installation
-TBD
+First, check which version of IBT _(starting from 1.0.0)_ you want to install and run one the following commands:
 
-## Manual installation
-* _Requires: conan package manager_
+```bash
+# Run this command in your projects folder
+conan install ice-build-tools/1.0.0@iceshard/stable
+
+# ... or this command if you want to install IBT in a different location
+conan install ice-build-tools/1.0.0@iceshard/stable -if path/to/project
+```
+
+After it successfully installs the IBT you will find a few new files and folders.
+* The main script which is `ibt.bat` or `ibt.sh` depending on the OS you are using.
+  * _The default behavior can be changed, see [IBT Package Optins](#ibt-package-options)._
+* The `workspace.moon` script which describes your projects basic setup.
+* The `tools` directory which will contain `conanfile.txt` and `application.moon`.
+* The `deploy_manifest.txt` which contains the summary of deployed files and can be removed.
+
+### The 'ibt.*' shell scripts
+
+These scripts ensure and wrap access to the packages referenced in 'tools/conanfile.txt' and access the command line tools from a virtual environment.
+
+The available commands are defined in 'tools/application.moon' and can be changed or extended freely. For more information on commands see **TODO-COMMAND-LINK**.
+
+### The 'workspace.moon'
+
+
+ 
+### The 'tools/conanfile.txt'
+
+This file is used to control the installed version of IBT and additional tools that should be updated separately from your projects direct dependencies. 
+In most cases this will not change often.
+
+
+
