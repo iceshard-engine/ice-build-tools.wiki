@@ -11,8 +11,11 @@ Currently you can replace, extend or update the following global FastBuild varia
 
 A build pipeline structure is defined in the following maner:
 
+<details>
+<summary><strong>Definition: </strong>Pipeline structures</summary>
+
 ```C
-.Piepline =
+.Pipeline =
 [
     .PipelineName = String
     .PipelinePlatform = String
@@ -53,3 +56,5 @@ A build pipeline structure is defined in the following maner:
     .VSSuffix = String /* optional */
 ]
 ```
+
+</details>
