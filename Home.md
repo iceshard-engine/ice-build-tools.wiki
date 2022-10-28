@@ -2,7 +2,7 @@
 * [Project Setup](Project-Setup)
   * [Application](Application)
   * [Conan Profiles](Conan-Profiles)
-  * [FastBuild Setup)(FastBuild-Setup)
+  * [FastBuild Setup](FastBuild-Setup)
     * [Global Settings](FastBuild-Global-Settings)
     * [Build Pipeline](FastBuild-Build-Pipeline)
     * [Build Configs](FastBuild-Configurations)
