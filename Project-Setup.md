@@ -32,7 +32,7 @@ _Please see [application](Application) and [commands](Commands) for more details
 
 ### The 'workspace.moon'
 
-_Please see [workspace](Workspace) for more details.
+_Please see [workspace](Workspace) for more details._
 
  
 ### The 'tools/conanfile.txt'
