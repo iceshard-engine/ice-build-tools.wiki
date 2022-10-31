@@ -41,4 +41,28 @@ This file is used to control the installed version of IBT and additional tools t
 In most cases this will not change often.
 
 
+## Project templates _(planned-feature)_
 
+Using the **template** option of this conan package you can select what project template you want to use when installing IBT.
+
+This allows the package to setup the whole workspace for various scenarios. By default, the installation will setup a "Hello, World" project using a dependency on `fmt` to showcase the simplest setup.
+
+Additional planed templates are:
+- **IceShard Game** - _(iceshard-game, game)_ Setups the workspace with all dependencies required to create a simple 2D game with iceshard.
+- **IceShard Module** - _(iceshard-module)_ Setups the workspace with all dependencies required to create a module for iceshard.
+
+Examples on how to install a specific project template.
+
+```bash
+# Installation without an argument will setup a "Hello, World" project.
+conan install ice-build-tools/1.0.0@iceshard/stable
+
+# The 'game' or'iceshard-game' templates will setup the project using the IceShard game framework.
+conan install ice-build-tools/1.0.0@iceshard/stable -o"template=game"
+conan install ice-build-tools/1.0.0@iceshard/stable -o"template=iceshard-game"
+
+# The 'iceshard-module' template will setup the project for a DLL module that can be consumed by game projects.
+conan install ice-build-tools/1.0.0@iceshard/stable -o"template=iceshard-module"
+```
+
+More on this feature coming soon.
