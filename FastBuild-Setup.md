@@ -2,16 +2,18 @@
 
 IBT only uses FastBuild for generation and compilation tasks. This limits work required to keep things up to date. 
 
-FastBuild was picked from the huge amount of different build systems for specific reasons:
+FastBuild was picked from the huge amount of different build systems for following reasons:
 * Speed _(duh...)_
 * Lack of abstraction over compiler command line arguments.
   * Allows to just use the compilers documentation to add flags and get the desired behavior.
-* Lack of implicit command line arguments to compilers.
   * All options are controlled by us or the user.
-* Additional features:
+* Simple to understand errors and validation of build scripts.
+* Active development and great support when questions arise.
+* Simple but flexible scripting language.
+* Lots of additional features:
   * Distributed builds.
   * Caching of intermediate build artifacts. _(object files)_
-  * Ability to extend the build pipeline with a simple scripting language.
+  * Build monitoring.
 
 ## Workspace setup
 
@@ -27,9 +29,10 @@ Minimal recommended fastbuild files.
 
 ### Contents of **fbuild.bff**
 
-This file should contain [workspace settings](FastBuild-Settings) and [pipeline definitions](FastBuild-Pipelines) which will define behavior when executing build commands.
+This file should contain [workspace settings](FastBuild-Settings) and [pipeline definitions](FastBuild-Pipelines) which define how to build your targets.
 
-Each pipeline generally defines a set of stages and steps for all project targets that are defined in your workspace.
+Each pipeline generally defines a set of stages and steps for all targets.
+Pipelines can be extended as you please adding things like code generation, resource compilation, deploy commands, etc...
 
 
 ### Contents of **configs.bff**
