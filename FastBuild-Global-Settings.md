@@ -172,8 +172,8 @@ There are currently two default pipelines available to be used, modified or exte
     .Pipeline_Windows_x64
     .Pipeline_Linux_x64
 }
-
 ```
+
 </details>
 
 ### Pipeline: Windows-x64
