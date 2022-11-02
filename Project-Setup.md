@@ -59,7 +59,7 @@ conan install ice-build-tools/x.y.z@iceshard/stable
 
 # The 'game' or'iceshard-game' templates will setup the project using the IceShard game framework.
 conan install ice-build-tools/x.y.z@iceshard/stable -o"template=game"
-conan install ice-build-tools/x.y.ziceshard/stable -o"template=iceshard-game"
+conan install ice-build-tools/x.y.z@iceshard/stable -o"template=iceshard-game"
 
 # The 'iceshard-module' template will setup the project for a DLL module that can be consumed by game projects.
 conan install ice-build-tools/x.y.z@iceshard/stable -o"template=iceshard-module"
