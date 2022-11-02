@@ -26,3 +26,43 @@ This list is very similar to what you would find in a `conan_profile.txt` file. 
 ```
 
 </details>
+
+## Quick example
+
+The most basic example would provide just two profiles, Debug and Release, for the platform you are developing.
+
+<details>
+<summary><strong>Example:</strong> Windows profiles</summary>
+
+```json
+[
+  {
+    "name": "Debug",
+    "id": "Debug",
+    "os": "Windows",
+    "arch": "x86_64",
+    "build_type": "Debug",
+    "compiler": { 
+      "name": "Visual Studio",
+      "version": "17"
+    }
+  },
+  {
+    "name": "Release",
+    "id": "Release",
+    "os": "Windows",
+    "arch": "x86_64",
+    "build_type": "Release",
+    "compiler": { 
+      "name": "Visual Studio",
+      "version": "17"
+    }
+  }
+]
+```
+
+</details>
+
+With the above definition IBT will download, and build, if necessary, all dependencies for the above profiles. The details of installing these dependencies can be found in the 'build/<id>' directories.
+
+You can also define even more profiles, which may differ compiler, compiler version, build_type, architecture. The only thing to remember is that the **id** member needs to be unique for the given **os**.
