@@ -60,7 +60,6 @@ args = { ... }
 project = {
   source_dir: @source_directory
   output_dir: @output_directory
-  conan_profile: @conan_profile
   fastbuild_solution_name: @solution_name
   action: {
     install_conan_dependencies: -> ...
