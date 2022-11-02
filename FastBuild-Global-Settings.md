@@ -72,10 +72,10 @@ There are currently two default pipelines available to be used, modified or exte
 ### Pipeline: Windows-x64
 
 This pipeline defaults to the Visual Studio 2019 toolset (v142) and defines four tasks:
-* .Task_BuildSources - Used to compile C++ sources. _(.cxx and .cpp)_
-* .Task_BuildResources - Used to build Windows SDK resource files. _(.rc)_
-* .Task_LinkExecutable - Used to link libraries and object files into binaries. _(Outputs .dll or .exe)_
-* .Task_TestExecutable - Used to run the previously build executable od DLL. _(Debug config only)_
+* `.Task_BuildSources` - Used to compile C++ sources. _(.cxx and .cpp)_
+* `.Task_BuildResources` - Used to build Windows SDK resource files. _(.rc)_
+* `.Task_LinkExecutable` - Used to link libraries and object files into binaries. _(Outputs .dll or .exe)_
+* `.Task_TestExecutable` - Used to run the previously build executable od DLL. _(Debug config only)_
 
 It comes with three steps: Build, Link and Test
 
@@ -83,8 +83,8 @@ It comes with three steps: Build, Link and Test
 ### Pipeline: Linux-x64
 
 This pipeline defaults to the Visual Studio 2019 toolset (v142) and defines two tasks:
-* .Task_BuildSources - Used to compile C++ sources. _(.cxx and .cpp)_
-* .Task_LinkExecutable - Used to link libraries and object files into binaries. _(Outputs target executable)_
+* `.Task_BuildSources` - Used to compile C++ sources. _(.cxx and .cpp)_
+* `.Task_LinkExecutable` - Used to link libraries and object files into binaries. _(Outputs target executable)_
 
 It comes with two steps: Build and Link
 
