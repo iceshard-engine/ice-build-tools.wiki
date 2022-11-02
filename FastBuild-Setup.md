@@ -23,7 +23,6 @@ Minimal recommended fastbuild files.
 - fbuild.bff _(in your root source code directory)_
 - configs.bff _(same as fbuild.bff)_
 - projects.bff _(same as fbuild.bff)_
-- aliases.bff _(same as fbuild.bff)_
 - <target>.bff _(directory of the defined target)_
 
 
@@ -46,11 +45,6 @@ Rules will be applied in order if their requirements are met. More information r
 Simples of them all, as it should only contains include directives to the actual target bffs.
 
 _**Note:** Projects need to be added in an order that does not violate their dependencies._
-
-
-### Contents of **alliases.bff** 
-
-Definitions on how to define aliases for the resulting targets. This helps to run build commands using simpler targets like `all-x64-Debug` or `game-android-x64-Release`.
 
 
 ### Contents of **<target>.bff** 
