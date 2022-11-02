@@ -4,7 +4,7 @@
   * [Conan Profiles](Conan-Profiles)
   * [FastBuild Setup](FastBuild-Setup)
     * [Global Settings](FastBuild-Global-Settings)
-    * [Build Pipeline](FastBuild-Build-Pipeline)
+    * [Build Pipelines](Build-Pipelines)
     * [Build Configs](FastBuild-Configurations)
     * [Build Rules](FastBuild-Build-Rules)
     * [Projects](FastBuild-Projects)
