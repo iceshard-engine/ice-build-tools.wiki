@@ -16,9 +16,17 @@ For example, you can have the following two pipelines:
 * ShaderCompiler pipeline to compile shader sources _(for ex.: .glsl)_ to SPIR-V.
 
 Both can co-exist and even be run together or separately.
-
 There are currently two default pipelines available to be used, modified or extended uppon.
 - `.Pipeline_Windows_x64`
 - `.Pipeline_Linux_x64`
 
 More on this can be found under [build pipelines](FastBuild%3A-Build-Pipelines).
+
+
+## Configuration list
+
+The configuration list is used to combine arbitrary project configurations like 'Debug', 'Develop', 'Profile' or 'Debug_Static', etc. with a specific Conan profile.
+
+This allows us to determine which libraries and dependencies should be linked in which configuration. This is especially helpful if a project defines more than the default two 'Debug' and 'Release'. 
+
+> **Note:** Currently there might be issues when defining configurations specialized for a specific compiler. For example 'Debug_Clang' might still be defined for a MSVC pipeline, even though it will never properly be linked. This task will be addressed soon. 
