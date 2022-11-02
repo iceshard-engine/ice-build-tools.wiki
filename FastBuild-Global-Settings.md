@@ -69,6 +69,113 @@ There are currently two default pipelines available to be used, modified or exte
 - `.Pipeline_Windows_x64`
 - `.Pipeline_Linux_x64`
 
+<details>
+<summary>v1.0.2 definitons</summary>
+```fastbuild
+.Task_BuildSources =
+[
+    .Step = 'Build'
+    .Type = 'Compile'
+
+    .AllowUnityBuilds = true
+
+    .TaskInputPattern = { '*.cpp', '*.cxx' }
+]
+
+.Task_BuildResources =
+[
+    .Step = 'Build'
+    .Type = 'Compile'
+
+    .AllowUnityBuilds = false
+
+    .TaskRequires = { 'SDK-Windows-10' }
+
+    .TaskCompiler = 'win10-resource-compiler'
+    .TaskCompilerFamily = 'WinRC'
+
+    .TaskInputPattern = { '*.rc' }
+    .TaskInputAllowNoFiles = true
+    .TaskCustomOptions = ' "%1"'
+
+    .CompilerOutputExtension = '.res'
+]
+
+.Task_LinkExecutable =
+[
+    .Step = 'Link'
+    .Type = 'Link'
+]
+
+.Task_TestExecutable =
+[
+    .Step = 'Test'
+    .Type = 'Test'
+
+    .TaskRequires = { 'Debug' }
+]
+
+.Pipeline_Windows_x64 =
+[
+    .PipelineName = 'x64'
+    .PipelinePlatform = 'Windows'
+    .PipelineToolchain = 'msvc-x64-v142'
+    .PipelineAllowUnityBuilds = false
+
+    .PipelineSteps = {
+        'Build'
+        'Link'
+        'Test'
+    }
+
+    .PipelineRequires = { }
+
+    .PipelineTasks = {
+        .Task_BuildSources
+        .Task_BuildResources
+        .Task_LinkExecutable
+        .Task_TestExecutable
+    }
+
+    .PipelineVSInfo =
+    [
+        .VSEnabled = true
+        .VSToolset = 'v142'
+        .VSSuffix = ''
+    ]
+]
+
+
+.Pipeline_Linux_x64 =
+[
+    .PipelineName = 'x64'
+    .PipelinePlatform = 'Linux'
+    .PipelineToolchain = 'gcc-12.0.0'
+    .PipelineAllowUnityBuilds = false
+
+    .PipelineSteps = {
+        'Build'
+        'Link'
+    }
+
+    .PipelineRequires = {
+        'Unix'
+    }
+
+    .PipelineTasks = {
+        .Task_BuildSources
+        .Task_LinkExecutable
+    }
+]
+
+.BuildPipelines = {
+    .Pipeline_Windows_x64
+    .Pipeline_Linux_x64
+}
+
+```
+</details>
+
 ### Pipeline: Windows-x64
 
 This pipeline defaults to the Visual Studio 2019 toolset (v142) and defines four tasks:
