@@ -69,7 +69,7 @@ You can also define even more profiles, which may differ compiler, compiler vers
 
 
 <details>
-<summary><strong>Example:</strong> Windows profiles</summary>
+<summary><strong>Example:</strong> Windows profiles with Clang-Debug for validation</summary>
 
 ```json
 [
@@ -85,7 +85,7 @@ You can also define even more profiles, which may differ compiler, compiler vers
     }
   },
   {
-    "name": "Debug (Clang)",
+    "name": "Clang Validation Profile (Debug)",
     "id": "Debug_Clang",
     "os": "Windows",
     "arch": "x86_64",
