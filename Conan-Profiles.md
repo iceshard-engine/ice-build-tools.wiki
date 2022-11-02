@@ -11,7 +11,7 @@ This list is very similar to what you would find in a `conan_profile.txt` file. 
 ```jsonc
 [
   {
-    "name": "string", # Used for printing messages and errors when validating the profile
+    "name": "string", // Used for printing messages and errors when validating the profile
     "id": "string", // OS-Unique identifier for this entry. Used to generate directories and identifiers in FastBuild scripts.
     "os": "string of [Windows|Linux]", // Used to filter out profiles not to be used on a specific OS. Same as in Conan.
     "arch": "string of [x86_64]", // Only 64bit currently. Same as in Conan.
