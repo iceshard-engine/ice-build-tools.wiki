@@ -55,7 +55,7 @@ Examples on how to install a specific project template.
 
 ```bash
 # Installation without an argument will setup a "Hello, World" project.
-conan install ice-build-tools/1.0.0@iceshard/stable
+conan install ice-build-tools/x.y.z@iceshard/stable
 
 # The 'game' or'iceshard-game' templates will setup the project using the IceShard game framework.
 conan install ice-build-tools/x.y.z@iceshard/stable -o"template=game"
