@@ -8,7 +8,7 @@ This list is very similar to what you would find in a `conan_profile.txt` file. 
 <details>
 <summary><strong>Definition:</strong> profile list</summary>
 
-```json with comments
+```jsonc
 [
   {
     "name": "string", # Used for printing messages and errors when validating the profile
