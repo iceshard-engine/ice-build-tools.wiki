@@ -23,36 +23,36 @@ Both can co-exist and even be run together by defining proper aliases.
 ```C
 .Pipeline =
 [
-    .PipelineName = String
-    .PipelinePlatform = String
-    .PipelineToolchain = String
-    .PipelineAllowUnityBuilds = Boolean
+    .PipelineName = String /* required */
+    .PipelinePlatform = String /* required */
+    .PipelineToolchain = String /* required */
+    .PipelineAllowUnityBuilds = Boolean /* optional, default: false */
 
-    .PipelineSteps = String[]
-    .PipelineRequires = String[]
+    .PipelineSteps = String[] /* required, default: ['Build', 'Link', 'Test'] */
+    .PipelineRequires = String[] /* optional */
 
-    .PipelineTasks = PipelineTask[]
+    .PipelineTasks = PipelineTask[] /* required, various defaults */
 
     .PipelineVSInfo = PieplineVSInfo /* optional, vs-only */
 ]
 
 .PipelineTask =
 [
-    .Step = String
-    .Type = ChoiceOf{ 'Compile', 'Link', '...' } // TODO: Finish the list
+    .Step = String /* required */
+    .Type = ChoiceOf{ 'Compile', 'Link', 'Test' } /* required */
 
-    .AllowUnityBuilds = Boolean
+    .AllowUnityBuilds = Boolean /* optional */
 
-    .TaskRequires = String[]
+    .TaskRequires = String[] /* optional */
 
-    .TaskCompiler = String
-    .TaskCompilerFamily = String
+    .TaskCompiler = String /* optional */
+    .TaskCompilerFamily = String /* optional, compiler default */
 
-    .TaskInputPattern = String[]
-    .TaskInputAllowNoFiles = Boolean
-    .TaskCustomOptions = String
+    .TaskInputPattern = String[] /* optional, IBT default */
+    .TaskInputAllowNoFiles = Boolean /* optional, default: false */
+    .TaskCustomOptions = String /* optional */
 
-    .CompilerOutputExtension = String
+    .CompilerOutputExtension = String /* optional or compiler default */
 ]
 
 .PieplineVSInfo =
