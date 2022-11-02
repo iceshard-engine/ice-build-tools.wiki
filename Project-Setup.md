@@ -1,19 +1,19 @@
-# What is needed
+# Overview
 
-The IBT conan package can be easily installed in any project. The recipe makes use of the deploy functionality of Conan which will copy all required files into your workspace.
+The recipe makes use of the deploy functionality of Conan which will copy all required files into your workspace.
 
 This is achieved using the `conan install` command with an explicit package reference. In the default case the reference would be `ice-build-tools/<version>@iceshard/stable`. Additional arguments can be provided, like `-if` which tells the command where to install the given package.
 
 ## Installation and overview
 
-First, check which version of IBT _(starting from 1.0.0)_ you want to install and run one the following commands:
+First, check which version of IBT _(starting from 1.0.2)_ you want to install and run one the following commands:
 
 ```bash
 # Run this command in your projects folder
-conan install ice-build-tools/1.0.0@iceshard/stable
+conan install ice-build-tools/1.0.2@iceshard/stable
 
 # ... or this command if you want to install IBT in a different location
-conan install ice-build-tools/1.0.0@iceshard/stable -if path/to/project
+conan install ice-build-tools/1.0.2@iceshard/stable -if path/to/project
 ```
 
 After it successfully installs the IBT you will find a few new files and folders.
