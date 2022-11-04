@@ -39,6 +39,6 @@ With this you can easily setup your compiler options and setup everything to you
 
 The only thing you need to know is your compilers command line, as IBT does not provide a **special** abstraction layer.
 
-More on this can be found under [global rules](FastBuild%3A-Global-Rules).
+More on this can be found under [build rules](FastBuild%3A-Build-Rules).
 
 
