@@ -30,3 +30,15 @@ The configuration list is used to combine arbitrary project configurations like 
 This allows us to determine which libraries and dependencies should be linked in which configuration. This is especially helpful if a project defines more than the default two 'Debug' and 'Release' configurations.
 
 > **Note:** Currently there might be issues when defining configurations specialized for a specific compiler. For example 'Debug_Clang' might still be defined for a MSVC pipeline, even though it will never properly be linked. This will be addressed in the next minor version. 
+
+
+## Global Rules
+
+IBT allows you to change various compiler options using a list of rules that will be applied if a matching build stage and target is calculated.
+With this you can easily setup your compiler options and setup everything to your liking.
+
+The only thing you need to know is your compilers command line, as IBT does not provide a **special** abstraction layer.
+
+More on this can be found under [global rules](FastBuild%3A-Global-Rules).
+
+
