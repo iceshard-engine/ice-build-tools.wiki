@@ -37,7 +37,7 @@ This allows us to determine which libraries and dependencies should be linked in
 IBT allows you to change various compiler options using a list of rules that will be applied if a matching build stage and target is calculated.
 With this you can easily setup your compiler options and setup everything to your liking.
 
-The only thing you need to know is your compilers command line, as IBT does not provide a **special** abstraction layer.
+The only thing you need to know is your compilers command line, as IBT does not provide abstraction over most compiler options.
 
 More on this can be found under [build rules](FastBuild%3A-Build-Rules).
 
