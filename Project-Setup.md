@@ -43,26 +43,31 @@ In most cases this will not change often.
 
 ## Project templates _(planned-feature)_
 
-Using the **template** option of this conan package you can select what project template you want to use when installing IBT.
+Using the **template** option of this Conan package you can select what project template you want to use when installing IBT.
 
-This allows the package to setup the whole workspace for various scenarios. By default, the installation will setup a "Hello, World" project using a dependency on `fmt` to showcase the simplest setup.
+This allows the package to setup the workspace for various scenarios. By default, the package comes with three different simple templates, which populate the directory with a simple sample project and all required files to build it.
 
-Additional planed templates are:
-- **IceShard Game** - _(iceshard-game, game)_ Setups the workspace with all dependencies required to create a simple 2D game with iceshard.
-- **IceShard Module** - _(iceshard-module)_ Setups the workspace with all dependencies required to create a module for iceshard.
+> **NOTE:** Using multiple templates in the same directory is not supported.
 
-Examples on how to install a specific project template.
+Available templates are:
+- consoleapp - Prints 'Hello, World!' to the console.
+- dynamiclib - Builds a shared library.
+- staticlib - Builds a static binary.
+
+Additional templates can be defined in any git repository that can be accessed via an URL.
+> **TODO:** Provide an example.
+
+The commands below show how to install a specific project template of your choosing:
 
 ```bash
-# Installation without an argument will setup a "Hello, World" project.
+# Installation without an argument will set up most crucial files but is insufficient to build anything.
 conan install ice-build-tools/x.y.z@iceshard/stable
 
-# The 'game' or'iceshard-game' templates will setup the project using the IceShard game framework.
-conan install ice-build-tools/x.y.z@iceshard/stable -o"template=game"
-conan install ice-build-tools/x.y.z@iceshard/stable -o"template=iceshard-game"
+# Selecting a template will prepare the workspace with additional files allowing a simpler start.
+conan install ice-build-tools/x.y.z@iceshard/stable -o"template=consoleapp"
+conan install ice-build-tools/x.y.z@iceshard/stable -o"template=staticlib" -if path/to/project
 
-# The 'iceshard-module' template will setup the project for a DLL module that can be consumed by game projects.
-conan install ice-build-tools/x.y.z@iceshard/stable -o"template=iceshard-module"
+# Example on how to access custom templates from other repositories.
+#   Note: If the repository is hosted on GitHub you can use the short form to point to it. (ex.: user/repository)
+conan install ice-build-tools/x.y.z@iceshard/stable -o"template=multiplatform" -o"template_repo=user/repository"
 ```
-
-More on this feature coming soon.
