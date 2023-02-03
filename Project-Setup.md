@@ -41,7 +41,7 @@ This file is used to control the installed version of IBT and additional tools t
 In most cases this will not change often.
 
 
-## Project templates _(planned-feature)_
+## Project templates _(stable since v1.2.0)_
 
 Using the **template** option of this Conan package you can select what project template you want to use when installing IBT.
 
