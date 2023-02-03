@@ -43,19 +43,17 @@ In most cases this will not change often.
 
 ## Project templates _(stable since v1.2.0)_
 
-Using the **template** option of this Conan package you can select what project template you want to use when installing IBT.
-
-This allows the package to setup the workspace for various scenarios. By default, the package comes with three different simple templates, which populate the directory with a simple sample project and all required files to build it.
-
+Using the **template** option allows you to select a pre-configured workspace setup providing an even quicker way to start new projects.
 > **NOTE:** Using multiple templates in the same directory is not supported.
+
+By default, the package comes with three different simple templates, which populate the directory with a sample project and all required files to build it.
 
 Available templates are:
 - consoleapp - Prints 'Hello, World!' to the console.
 - dynamiclib - Builds a shared library.
 - staticlib - Builds a static binary.
 
-Additional templates can be defined in any git repository that can be accessed via an URL.
-> **TODO:** Provide an example.
+Additional templates can be defined in any git repository that can be accessed via an URL. To do so provide the location to the repository using the **template_repo** option. You can also provide a short form `{user}/{repo}` value is it's hosted on GitHub.
 
 The commands below show how to install a specific project template of your choosing:
 
