@@ -20,6 +20,9 @@ This list is very similar to what you would find in a `conan_profile.txt` file. 
       "name": "string of [Visual Studio|clang|gcc]", // Name of the compiler. Same as in Conan
       "version": "string", // Compiler version. Same as in Conan.
       "libcxx": "string", // The standard library used by this profile. Unix only. Same as in Conan.
+    },
+    "envs": { // Allows to define environment variables for the given profile.
+      "ENV_VAR": "Value"
     }
   }
 ]
