@@ -61,7 +61,7 @@ There are currently two default pipelines available to be used, modified or exte
 - `.Pipeline_Linux_x64`
 
 
-## Enabled pipelines
+# Enabled pipelines
 
 For a pipeline to be available and enabled, it needs to have access to the given toolchain and platform. Additionally, the targeted architecture needs to be supported by both.
 
@@ -72,8 +72,7 @@ In most cases you would use a single toolchain for each platform / target device
 For example, this would allow you to quickly validate compilation for Clang and non-unity builds on Windows but also skip the expensive linking step.
 
 
-
-## Details
+# Details
 
 <details>
 <summary>v1.2.0 definitions</summary>
@@ -202,6 +201,8 @@ For example, this would allow you to quickly validate compilation for Clang and 
 ```
 
 </details>
+
+# Pipeline definitions
 
 ## Pipeline: Windows-x64
 
