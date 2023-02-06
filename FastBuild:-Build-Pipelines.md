@@ -63,7 +63,7 @@ There are currently two default pipelines available to be used, modified or exte
 
 # Availability
 
-For a pipeline to be available and enabled, it needs to have access to the given toolchain and platform. Additionally, the targeted architecture needs to be supported by both.
+For a pipeline to be available and enabled, it needs to have access to the given toolchain and platform. Additionally, the targeted architecture needs to be supported by both. If a Platform supports two architectures, but a compiler supports only one of them, only that pair will work.
 
 For example, if a pipeline targets **Windows** using the **Clang** toolchain for the **x86_64** architecture it will not be enabled unless IBT was successful in finding a clang installation that matches the required toolchain.
 
