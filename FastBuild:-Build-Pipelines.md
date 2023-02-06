@@ -61,7 +61,7 @@ There are currently two default pipelines available to be used, modified or exte
 - `.Pipeline_Linux_x64`
 
 
-# Enabled pipelines
+# Availability
 
 For a pipeline to be available and enabled, it needs to have access to the given toolchain and platform. Additionally, the targeted architecture needs to be supported by both.
 
