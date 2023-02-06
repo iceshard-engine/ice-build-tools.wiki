@@ -1,6 +1,6 @@
 # Overview
 
-An application in IBT describes the general command line interface available in your project. By default, IBT provides a pre-defined class that allows to generate Visual Studio projects, build from command line and work with licenses.
+An application in IBT describes the general command line interface available in your project. By default, IBT provides a pre-defined class that comes with multiple commands which allow to generate various project files, build from command line, work with licenses and much more.
 
 You are however allowed to extend the CLI to your heart's desire, using all the utility functions that IBT provides or extending existing commands.
 
@@ -35,17 +35,17 @@ class ProjectApplication extends Application
 ```
 </details>
 
-From the definition we can see that there are only a handful of things to be defined. The **name** and **description** fields are not too important, but can give some initial information about the project when using the CLI. _(If the execute command is not overridden)_
+From the definition we can see that there are only a handful of things to be defined. The **name** and **description** fields are not too important but can give some initial information about the project when using the CLI. _(If the execute command is not overridden)_
 
-The most important field is the `commands` list. Here we provide information what commands are available to use and under which strings. When definition your own application you need to provide all commands by yourself, including the built-in ones.
+The most important field is the `commands` list. Here we provide information about what commands are available and under which names. When defining your own application, you need to provide all commands by yourself, including the built-in ones.
 
 This allows you to change and/or extend the CLI to your liking.
 
-> _**Note:** (v1.0.0) Currently, the internal implementation will always run conan and generate fastbuild scripts in the 'build' directory, even if you replace the **build** command to use a different build system)_
+> _**Note:** (v1.2.0) Currently, the internal implementation will always run conan and generate fastbuild scripts in the 'build' directory, even if you replace the **build** command to use a different build system)_
 
 ### The **execute** method
 
-The execute callback should be used to define behavior when no command was specified. This can be either a fallback to the build-in **help** command or specific behavior to your project, like printing a summary of issues from github.
+The 'execute' callback should be used to define behavior when no command was specified. This can be either a fallback to the build-in **help** command or specific behavior to your project, like printing a summary of issues from github.
 
 This method gets access to some project values and actions using the 'args' param and also project details from the 'project' param.
 
@@ -58,6 +58,8 @@ args = { ... }
 
 -- The 'project' param is available starting from IBT/1.0.1
 project = {
+  script: @project_script
+  workspace_dir: @workspace_root
   source_dir: @source_directory
   output_dir: @output_directory
   fastbuild_solution_name: @solution_name
