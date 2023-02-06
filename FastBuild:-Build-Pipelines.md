@@ -1,6 +1,6 @@
 # Overview
 
-Pipelines define a list of steps and tasks to do for each target that was defined in the workspace. Pipelines can be defined for totally separate tasks and subset of sources.
+Pipelines define a list of steps and tasks to do for each target that was defined in the workspace. Pipelines can be defined for separate tasks and subsets of sources.
 
 For example, you can have the following two pipelines:
 * C++ pipeline to build executables.
@@ -17,12 +17,12 @@ Both can co-exist and even be run together or separately.
     .PipelineName = String /* required */
     .PipelinePlatform = String /* required */
     .PipelineToolchain = String /* required */
-    .PipelineAllowUnityBuilds = Boolean /* optional, default: false */
+    .PipelineArchitecture = String /* required */
 
     .PipelineSteps = String[] /* required, default: ['Build', 'Link', 'Test'] */
-    .PipelineRequires = String[] /* optional */
-
     .PipelineTasks = PipelineTask[] /* required, various defaults */
+
+    .PipelineAllowUnityBuilds = Boolean /* optional, default: false */
 
     .PipelineVSInfo = PieplineVSInfo /* optional, vs-only */
 ]
@@ -61,7 +61,7 @@ There are currently two default pipelines available to be used, modified or exte
 - `.Pipeline_Linux_x64`
 
 <details>
-<summary>v1.0.2 definitions</summary>
+<summary>v1.2.0 definitions</summary>
 
 ```fastbuild
 .Task_BuildSources =
@@ -107,11 +107,14 @@ There are currently two default pipelines available to be used, modified or exte
     .TaskRequires = { 'Debug' }
 ]
 
-.Pipeline_Windows_x64 =
+.Pipeline_Windows_x64_v142 =
 [
-    .PipelineName = 'x64'
+    .PipelineName = 'x64-v142'
+
     .PipelinePlatform = 'Windows'
     .PipelineToolchain = 'msvc-x64-v142'
+    .PipelineArchitecture = 'x64'
+
     .PipelineAllowUnityBuilds = false
 
     .PipelineSteps = {
@@ -119,8 +122,6 @@ There are currently two default pipelines available to be used, modified or exte
         'Link'
         'Test'
     }
-
-    .PipelineRequires = { }
 
     .PipelineTasks = {
         .Task_BuildSources
@@ -137,21 +138,34 @@ There are currently two default pipelines available to be used, modified or exte
     ]
 ]
 
+.Pipeline_Windows_x64_v143 =
+[
+    Using( .Pipeline_Windows_x64_v142 )
 
-.Pipeline_Linux_x64 =
+    .PipelineName = 'x64'
+    .PipelineToolchain = 'msvc-x64-v143'
+
+    .PipelineVSInfo =
+    [
+        .VSEnabled = true
+        .VSToolset = 'v143'
+        .VSSuffix = ''
+    ]
+]
+
+.Pipeline_Linux_x64_gcc12 =
 [
     .PipelineName = 'x64'
+
     .PipelinePlatform = 'Linux'
     .PipelineToolchain = 'gcc-12.0.0'
+    .PipelineArchitecture = 'x64'
+
     .PipelineAllowUnityBuilds = false
 
     .PipelineSteps = {
         'Build'
         'Link'
-    }
-
-    .PipelineRequires = {
-        'Unix'
     }
 
     .PipelineTasks = {
@@ -160,6 +174,12 @@ There are currently two default pipelines available to be used, modified or exte
     }
 ]
 
+// Default pipelines
+.Pipeline_Windows_x64 = .Pipeline_Windows_x64_v143
+.Pipeline_Windows_UWP = .Pipeline_Windows_UWP_v143
+.Pipeline_Linux_x64 = .Pipeline_Linux_x64_gcc12
+
+// Default pipeline list
 .BuildPipelines = {
     .Pipeline_Windows_x64
     .Pipeline_Linux_x64
