@@ -60,6 +60,21 @@ There are currently two default pipelines available to be used, modified or exte
 - `.Pipeline_Windows_x64`
 - `.Pipeline_Linux_x64`
 
+
+## Enabled pipelines
+
+For a pipeline to be available and enabled, it needs to have access to the given toolchain and platform. Additionally, the targeted architecture needs to be supported by both.
+
+For example, if a pipeline targets **Windows** using the **Clang** toolchain for the **x86_64** architecture it will not be enabled unless IBT was successful in finding a clang installation that matches the required toolchain.
+
+In most cases you would use a single toolchain for each platform / target device you are supporting. However, you could also utilize the ability to change pipeline steps and just run specific parts of other toolchains for validation.
+
+For example, this would allow you to quickly validate compilation for Clang and non-unity builds on Windows but also skip the expensive linking step.
+
+
+
+## Details
+
 <details>
 <summary>v1.2.0 definitions</summary>
 
